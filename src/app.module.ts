@@ -58,9 +58,9 @@ import { AlertMacroModule } from './alert-macro/alert-macro.module';
     ThrottlerModule.forRoot({
       throttlers: [
         {
-          name: 'auth',
+          name: 'default',
           ttl: 60000,
-          limit: 10,
+          limit: 120,
         },
       ],
     }),
