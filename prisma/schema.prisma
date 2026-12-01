@@ -29,6 +29,7 @@ model User {
   reportBookmarks ReportBookmark[]
   alertSubscriptions AlertSubscription[]
   alertReads         AlertRead[]
+  subscriptions Subscription[]
 }
 
 model AuditLog {
@@ -523,6 +524,7 @@ model SovereignYield {
   instrumentName String    @map("instrument_name") @db.VarChar(100)
   maturity       String?   @db.VarChar(20)
   yieldRate      Decimal?  @map("yield_rate") @db.Decimal(10, 4)
+  zeroCouponRate Decimal?  @map("zero_coupon_rate") @db.Decimal(10, 4)
   changeBps      Decimal?  @map("change_bps") @db.Decimal(10, 2)
   period         DateTime  @db.Date
   createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -709,6 +711,31 @@ model AlertSubscription {
 }
 
 
+model Subscription {
+  id        String             @id @default(uuid()) @db.Uuid
+  userId    String             @map("user_id") @db.Uuid
+
+  plan      SubscriptionPlan
+  status    SubscriptionStatus @default(PENDING)
+
+  startDate DateTime?          @map("start_date") @db.Timestamptz(6)
+  endDate   DateTime?          @map("end_date") @db.Timestamptz(6)
+
+  createdAt DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_subscriptions_user")
+  @@index([status], map: "idx_subscriptions_status")
+  @@index([userId, status], map: "idx_subscriptions_user_status")
+  @@index([endDate], map: "idx_subscriptions_end_date")
+
+  @@map("subscriptions")
+}
+
+
+
 
 enum RoleUser {
   USER
@@ -757,4 +784,18 @@ enum EventImpact {
   high
 
   @@map("event_impact_enum")
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELED
+}
+
+enum SubscriptionPlan {
+  FREE
+  BASIC
+  PREMIUM
+  ENTERPRISE
 }

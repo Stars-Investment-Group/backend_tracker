@@ -36,6 +36,7 @@ import { MarketsModule } from './markets/markets.module';
 import { PolicyModule } from './policy/policy.module';
 import { ReportsModule } from './reports/reports.module';
 import { AlertMacroModule } from './alert-macro/alert-macro.module';
+import { SubscriptionsModule } from './subscriptions/subscriptions.module';
 
 @Module({
   imports: [
@@ -80,6 +81,7 @@ import { AlertMacroModule } from './alert-macro/alert-macro.module';
     PolicyModule,
     ReportsModule,
     AlertMacroModule,
+    SubscriptionsModule,
   ],
   controllers: [AppController],
   providers: [
