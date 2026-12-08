@@ -89,11 +89,12 @@ JWT_SECRET=VotreCleSecreteTresLongueEtAleatoire123456789!
 JWT_REFRESH_SECRET=VotreCleRefreshTokenTresLongueEtAleatoire123456789!
 
 DB_USER=sig_prod_user
-DB_PASSWORD=MotDePasseTresSecuriseDB2026!
+DB_PASSWORD=REMPLACER_PAR_UN_SECRET_FORT
 DB_NAME=sig_tracker_prod
-DATABASE_URL="postgresql://sig_prod_user:MotDePasseTresSecuriseDB2026!@postgres:5432/sig_tracker_prod?schema=public"
 
-REDIS_PASSWORD=MotDePasseRedisTresSecurise2026!
+DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?schema=public"
+
+REDIS_PASSWORD=REMPLACER_PAR_UN_SECRET_FORT
 ```
 
 ---

@@ -63,12 +63,14 @@ export class MarketsController {
   getYields(
     @Query('countryCode') countryCode?: string,
     @Query('maturity') maturity?: string,
+    @Query('limit') limit?: string,
   ) {
     return this.marketsService.getYields({
       countryCode,
       maturity,
+      limit: limit ? Number(limit) : undefined,
     });
-  }
+  } 
 
   @Public()
   @Get('commodities')

@@ -7,6 +7,8 @@ import { AllExceptionsFilter } from './sig/filters/all-exceptions.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // Configuration du proxy inverse (Nginx / OVH)
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
   const port = process.env.PORT ?? 3000;
 
   // 1. Securisation des headers HTTP avec Helmet
@@ -42,14 +44,24 @@ async function bootstrap() {
   });
   */}
     // 4. Activation de CORS
-    const corsOrigin = process.env.CORS_ORIGIN?.trim();
+    const corsOrigin = process.env.CORS_ORIGIN;
+
+    if (process.env.NODE_ENV === 'production' && !corsOrigin) {
+      throw new Error('CORS_ORIGIN doit être configuré en production');
+    }
+
+    const allowedOrigins = (corsOrigin ?? 'http://localhost:3000')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean);
+
+    if (allowedOrigins.includes('*')) {
+      throw new Error('CORS_ORIGIN ne doit pas contenir *');
+    }
 
     app.enableCors({
-      origin:
-        !corsOrigin || corsOrigin === '*'
-          ? true
-          : corsOrigin.split(',').map((origin) => origin.trim()),
-      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+      origin: allowedOrigins,
+      methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
       credentials: true,
     });
 

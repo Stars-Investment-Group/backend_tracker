@@ -46,7 +46,10 @@ export class RegionsService {
   async getSnapshot(code: string) {
     const snapshot = await this.databaseService.regionSnapshot.findFirst({
       where: {
-        regionCode: code.toUpperCase(),
+        //regionCode: code.toUpperCase(),
+        regionCode: code.trim().toUpperCase() === 'UEMOA'
+        ? 'UEMOA'
+        : code.trim().charAt(0).toUpperCase() + code.trim().slice(1).toLowerCase(),
       },
       orderBy: {
         period: 'desc',
@@ -75,7 +78,12 @@ export class RegionsService {
   }
 
   async getCountries(code: string) {
-    const regionCode = code.toUpperCase();
+    //const regionCode = code.toUpperCase();
+    const regionCode =
+    code.trim().toUpperCase() === 'UEMOA'
+    ? 'UEMOA'
+    : code.trim().charAt(0).toUpperCase() +
+      code.trim().slice(1).toLowerCase();
 
     const countries = await this.databaseService.country.findMany({
       where: {
@@ -95,7 +103,12 @@ export class RegionsService {
   async getHeatmap(code: string) {
     const snapshot = await this.databaseService.regionSnapshot.findFirst({
       where: {
-        regionCode: code.toUpperCase(),
+        //regionCode: code.toUpperCase(),
+        regionCode:
+        code.trim().toUpperCase() === 'UEMOA'
+          ? 'UEMOA'
+          : code.trim().charAt(0).toUpperCase() +
+            code.trim().slice(1).toLowerCase(),
       },
       orderBy: {
         period: 'desc',

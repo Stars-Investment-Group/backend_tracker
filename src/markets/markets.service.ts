@@ -116,6 +116,7 @@ export class MarketsService {
   async getYields(filters: {
     countryCode?: string;
     maturity?: string;
+    limit?: number;
   }) {
     const yields = await this.databaseService.sovereignYield.findMany({
       where: {
@@ -130,7 +131,8 @@ export class MarketsService {
         { period: 'desc' },
         { createdAt: 'desc' },
       ],
-      take: 100,
+      //take: 100,
+      take: filters.limit ?? 100,
     });
 
     return yields.map((item) => ({

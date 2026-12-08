@@ -1,5 +1,15 @@
+import { IsOptional, IsString } from 'class-validator';
+
 export class CreateReportDto {
-category?: string;
-startDate?: string;
-endDate?: string;
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
+  @IsString()
+  startDate?: string;
+
+  @IsOptional()
+  @IsString()
+  endDate?: string;
 }

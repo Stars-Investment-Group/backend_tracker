@@ -79,6 +79,7 @@ export class UsersController {
   }
 
   @Patch(':id')
+  @Roles(RoleUser.ADMIN)
   @ApiOperation({ summary: 'Mettre à jour un utilisateur' })
   @ApiResponse({ status: 200, description: 'Utilisateur mis à jour.' })
   @ApiResponse({ status: 403, description: 'Accès refusé.' })

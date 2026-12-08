@@ -115,13 +115,40 @@ export class UsersService {
     if (!existing) {
       throw new NotFoundException(`Utilisateur avec l'ID ${id} non trouvé.`);
     }
-
+    
+    {/* old methode
     const data: any = { ...updateUserDto };
     if (updateUserDto.passwordHash) {
       data.passwordHash = await bcrypt.hash(updateUserDto.passwordHash, 10);
     }
     if (updateUserDto.email) {
       data.email = updateUserDto.email.toLowerCase();
+    }
+    */}
+    const data: any = {};
+
+    if (updateUserDto.email !== undefined) {
+      data.email = updateUserDto.email.toLowerCase();
+    }
+
+    if (updateUserDto.firstName !== undefined) {
+      data.firstName = updateUserDto.firstName;
+    }
+
+    if (updateUserDto.lastName !== undefined) {
+      data.lastName = updateUserDto.lastName;
+    }
+
+    if (updateUserDto.company !== undefined) {
+      data.company = updateUserDto.company;
+    }
+
+    if (updateUserDto.preferences !== undefined) {
+      data.preferences = updateUserDto.preferences;
+    }
+
+    if (updateUserDto.theme !== undefined) {
+      data.theme = updateUserDto.theme;
     }
 
     const updated = await this.databaseService.user.update({
